@@ -48,9 +48,12 @@
         .tab-content { display: none; }
         .tab-content.active { display: block; }
 
-        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; }
-        .product-card { border: 1px solid #ddd; padding: 12px; border-radius: 8px; background: #fff; display: flex; align-items: center; gap: 15px; }
-        .product-card img { width: 110px; height: 110px; object-fit: cover; border-radius: 6px; border: 1px solid #eee; background: #f9f9f9; flex-shrink: 0; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px; }
+        .product-card { border: 1px solid #ddd; padding: 12px; border-radius: 8px; background: #fff; display: flex; align-items: flex-start; gap: 15px; }
+        
+        /* इमेज साइज़ 130px किया गया है */
+        .product-card img { width: 130px; height: 130px; object-fit: cover; border-radius: 6px; border: 1px solid #eee; background: #f9f9f9; flex-shrink: 0; }
+        
         .product-info { flex-grow: 1; }
         .product-info h3 { margin: 0 0 4px; font-size: 15px; color: #333; }
         
@@ -58,9 +61,16 @@
         .selling-price { color: #27ae60; font-weight: bold; font-size: 15px; }
         .mrp-price { color: #999; text-decoration: line-through; font-size: 13px; font-weight: normal; }
 
-        .qty-box { display: flex; align-items: center; gap: 6px; }
-        input[type="number"].qty { width: 65px; padding: 4px; text-align: center; font-weight: bold; font-size: 14px; border: 1px solid #ccc; border-radius: 4px; }
+        .qty-box { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; flex-wrap: wrap; }
+        input[type="number"].qty { width: 55px; padding: 4px; text-align: center; font-weight: bold; font-size: 14px; border: 1px solid #ccc; border-radius: 4px; }
         .unit-text { font-size: 12px; color: #666; font-weight: bold; }
+        
+        /* सब्जेक्ट या कलर इनपुट बॉक्स */
+        .sub-input { width: 100%; padding: 5px; font-size: 12px; border: 1px solid #a3e4d7; border-radius: 4px; background: #f4fcfb; margin-bottom: 6px; }
+
+        /* यूट्यूब बटन स्टाइल */
+        .yt-btn { display: inline-flex; align-items: center; gap: 5px; background-color: #FF0000; color: white; padding: 4px 10px; font-size: 12px; font-weight: bold; border-radius: 4px; text-decoration: none; margin-top: 4px; }
+        .yt-btn:hover { background-color: #cc0000; }
 
         .custom-item-box { background: #e8f8f5; border: 1px solid #a3e4d7; padding: 12px; border-radius: 8px; margin-bottom: 20px; }
         .custom-item-box h4 { margin-top: 0; color: #117a65; font-size: 15px; margin-bottom: 10px; }
@@ -245,7 +255,7 @@
 <!-- एडमिन पैनल मॉडल -->
 <div id="rateEditorModal" class="modal">
     <div class="modal-content" style="max-height: 85vh; overflow-y: auto;">
-        <h3>🛠️ एडमिन पैनल (सामान, MRP, फोटो और नियम बदलें)</h3>
+        <h3>🛠️ एडमिन पैनल (सामान, MRP, फोटो, YouTube और नियम बदलें)</h3>
         
         <h4 style="color: #d35400; margin: 10px 0 5px 0;">📢 निर्देश बदलें:</h4>
         <textarea id="editNoticeText" rows="2" style="width:100%; padding:8px;"></textarea>
@@ -281,11 +291,11 @@
 <script>
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwc69Lb7i16IgXSJvJB4QQHI2AYMFErVj0kJMr1fS6g82key5NSpMSXerfm4aoJxL1LmA/exec";
 
-    let defaultData1 = [{name: "गणित पाठ्यपुस्तक (Class 10)", mrp: 180, price: 150, unit: "Pcs", img: ""}, {name: "विज्ञान पाठ्यपुस्तक", mrp: 200, price: 160, unit: "Pcs", img: ""}];
-    let defaultData2 = [{name: "सादा नोटबुक (100 पेज)", mrp: 40, price: 35, unit: "Pcs", img: ""}, {name: "लंबी नोटबुक", mrp: 55, price: 45, unit: "Pcs", img: ""}];
-    let defaultData3 = [{name: "रॉटरडैम पेन (Blue)", mrp: 12, price: 10, unit: "Pcs", img: ""}, {name: "नटराज पेंसिल बॉक्स", mrp: 35, price: 30, unit: "Pkt", img: ""}];
-    let defaultData4 = [{name: "बैडमिंटन शटल कॉक", mrp: 30, price: 25, unit: "Pcs", img: ""}, {name: "फुटबॉल", mrp: 400, price: 350, unit: "Pcs", img: ""}];
-    let defaultData5 = [{name: "ज्यामिति बॉक्स (Geometry Box)", mrp: 90, price: 70, unit: "Pcs", img: ""}, {name: "ड्राइंग कलर बॉक्स", mrp: 75, price: 60, unit: "Pcs", img: ""}];
+    let defaultData1 = [{name: "गणित पाठ्यपुस्तक (Class 10)", mrp: 180, price: 150, unit: "Pcs", img: "", yt: ""}, {name: "विज्ञान पाठ्यपुस्तक", mrp: 200, price: 160, unit: "Pcs", img: "", yt: ""}];
+    let defaultData2 = [{name: "सादा नोटबुक (100 पेज)", mrp: 40, price: 35, unit: "Pcs", img: "", yt: ""}, {name: "लंबी नोटबुक", mrp: 55, price: 45, unit: "Pcs", img: "", yt: ""}];
+    let defaultData3 = [{name: "रॉटरडैम पेन (Blue)", mrp: 12, price: 10, unit: "Pcs", img: "", yt: ""}, {name: "नटराज पेंसिल बॉक्स", mrp: 35, price: 30, unit: "Pkt", img: "", yt: ""}];
+    let defaultData4 = [{name: "बैडमिंटन शटल कॉक", mrp: 30, price: 25, unit: "Pcs", img: "", yt: ""}, {name: "फुटबॉल", mrp: 400, price: 350, unit: "Pcs", img: "", yt: ""}];
+    let defaultData5 = [{name: "ज्यामिति बॉक्स (Geometry Box)", mrp: 90, price: 70, unit: "Pcs", img: "", yt: ""}, {name: "ड्राइंग कलर बॉक्स", mrp: 75, price: 60, unit: "Pcs", img: "", yt: ""}];
 
     let data1 = JSON.parse(localStorage.getItem('gc_stationery_v2_data1')) || defaultData1;
     let data2 = JSON.parse(localStorage.getItem('gc_stationery_v2_data2')) || defaultData2;
@@ -372,14 +382,15 @@
 
         cats.forEach((cat, ci) => {
             html += `<div style="background:#f9f9f9; padding:10px; margin-top:10px; border-radius:6px; border:1px solid #ddd;">`;
-            html += `<h4 style="color:#27ae60; margin:0 0 5px;">${cat.title} <span style="font-size:11px; color:#666;">(नाम | सेल प्राइस | MRP | यूनिट | फोटो लिंक)</span></h4>`;
+            html += `<h4 style="color:#27ae60; margin:0 0 5px;">${cat.title} <span style="font-size:11px; color:#666;">(नाम | सेल | MRP | यूनिट | इमेज 1 | इमेज 2 / YouTube)</span></h4>`;
             cat.list.forEach((it, ii) => {
                 html += `<div style="display:flex; gap:4px; margin-bottom:5px;">
                     <input type="text" value="${it.name}" id="en_${ci}_${ii}" style="flex:2; padding:4px;" placeholder="नाम">
-                    <input type="number" value="${it.price}" id="ep_${ci}_${ii}" style="flex:1; padding:4px;" placeholder="सेल प्राइस">
+                    <input type="number" value="${it.price}" id="ep_${ci}_${ii}" style="flex:1; padding:4px;" placeholder="सेल">
                     <input type="number" value="${it.mrp || ''}" id="emrp_${ci}_${ii}" style="flex:1; padding:4px;" placeholder="MRP">
                     <select id="eu_${ci}_${ii}" style="flex:1; padding:4px;"><option value="Pcs" ${it.unit==='Pcs'?'selected':''}>Pcs</option><option value="Pkt" ${it.unit==='Pkt'?'selected':''}>Pkt</option><option value="Set" ${it.unit==='Set'?'selected':''}>Set</option></select>
-                    <input type="text" value="${it.img||''}" id="ei_${ci}_${ii}" placeholder="Image URL" style="flex:2; padding:4px;">
+                    <input type="text" value="${it.img||''}" id="ei_${ci}_${ii}" placeholder="Image 1 URL" style="flex:2; padding:4px;">
+                    <input type="text" value="${it.yt||''}" id="eyt_${ci}_${ii}" placeholder="Image 2 / YouTube Link" style="flex:2; padding:4px;">
                 </div>`;
             });
             
@@ -390,6 +401,7 @@
             html += `</div>`;
             html += `</div>`;
         });
+        
         container.innerHTML = html;
         document.getElementById('rateEditorModal').style.display = 'flex';
     }
@@ -398,10 +410,11 @@
         let container = document.getElementById(`newItemsContainer_${ci}`);
         let rowHtml = `<div style="display:flex; gap:4px; margin-bottom:5px;">
             <input type="text" placeholder="नाम" class="nn_val_${ci}" style="flex:2; padding:4px;">
-            <input type="number" placeholder="सेल प्राइस" class="np_val_${ci}" style="flex:1; padding:4px;">
+            <input type="number" placeholder="सेल" class="np_val_${ci}" style="flex:1; padding:4px;">
             <input type="number" placeholder="MRP" class="nmrp_val_${ci}" style="flex:1; padding:4px;">
             <select class="nu_val_${ci}" style="flex:1; padding:4px;"><option value="Pcs" selected>Pcs</option><option value="Pkt">Pkt</option><option value="Set">Set</option></select>
-            <input type="text" placeholder="Image URL" class="ni_val_${ci}" style="flex:2; padding:4px;">
+            <input type="text" placeholder="Image 1 URL" class="ni_val_${ci}" style="flex:2; padding:4px;">
+            <input type="text" placeholder="Image 2 / YouTube Link" class="nyt_val_${ci}" style="flex:2; padding:4px;">
         </div>`;
         container.innerHTML += rowHtml;
     }
@@ -434,6 +447,7 @@
                 it.mrp = parseFloat(document.getElementById(`emrp_${ci}_${ii}`).value) || 0;
                 it.unit = document.getElementById(`eu_${ci}_${ii}`).value;
                 it.img = document.getElementById(`ei_${ci}_${ii}`).value;
+                it.yt = document.getElementById(`eyt_${ci}_${ii}`).value;
             });
 
             let names = document.querySelectorAll(`.nn_val_${ci}`);
@@ -441,13 +455,14 @@
             let mrps = document.querySelectorAll(`.nmrp_val_${ci}`);
             let units = document.querySelectorAll(`.nu_val_${ci}`);
             let imgs = document.querySelectorAll(`.ni_val_${ci}`);
+            let yts = document.querySelectorAll(`.nyt_val_${ci}`);
 
             for(let k = 0; k < names.length; k++) {
                 let nn = names[k].value.trim();
                 let np = parseFloat(prices[k].value) || 0;
                 let nmrp = parseFloat(mrps[k].value) || 0;
                 if(nn !== "" && np > 0) {
-                    cat.list.push({name: nn, price: np, mrp: nmrp, unit: units[k].value, img: imgs[k].value.trim()});
+                    cat.list.push({name: nn, price: np, mrp: nmrp, unit: units[k].value, img: imgs[k].value.trim(), yt: yts[k].value.trim()});
                 }
             }
             localStorage.setItem(cat.key, JSON.stringify(cat.list));
@@ -487,8 +502,10 @@
         let h = "";
         list.forEach((it, i) => {
             let mrpHtml = it.mrp && it.mrp > it.price ? `<span class="mrp-price">₹${it.mrp}</span>` : '';
+            let ytBtnHtml = it.yt && it.yt.trim() !== "" ? `<br><a href="${it.yt}" target="_blank" class="yt-btn">▶ YouTube वीडियो देखें</a>` : '';
+            
             h += `<div class="product-card">
-                <img src="${it.img}" onerror="this.src='https://via.placeholder.com/110?text=Stationery'">
+                <img src="${it.img}" onerror="this.src='https://via.placeholder.com/130?text=Stationery'">
                 <div class="product-info">
                     <h3>${it.name}</h3>
                     <div class="price-box">
@@ -499,6 +516,10 @@
                         <input type="number" id="${pre}_${i}" class="qty" value="0" min="0" step="any" oninput="calcTotal()" data-price="${it.price}" data-name="${it.name}" data-unit="${it.unit}">
                         <span class="unit-text">${it.unit}</span>
                     </div>
+                    <div>
+                        <input type="text" id="${pre}_sub_${i}" class="sub-input" placeholder="सब्जेक्ट या पेन/पेंसिल का कलर भरें" oninput="calcTotal()">
+                    </div>
+                    ${ytBtnHtml}
                 </div>
             </div>`;
         });
@@ -523,13 +544,21 @@
     function calcTotal() {
         let total = 0, bill = "", has = false;
         
-        document.querySelectorAll('.qty').forEach(inp => {
-            let q = parseFloat(inp.value) || 0;
-            if(q > 0) {
-                has = true; 
-                let c = Math.round((q * parseFloat(inp.getAttribute('data-price'))) * 100) / 100;
-                total += c; 
-                bill += `<li><span>${inp.getAttribute('data-name')} (${q} ${inp.getAttribute('data-unit')})</span> <strong>₹${c}</strong></li>`;
+        ['c1', 'c2', 'c3', 'c4', 'c5'].forEach(pre => {
+            let listLen = eval(pre.replace('c', 'data')).length;
+            for(let i = 0; i < listLen; i++) {
+                let inp = document.getElementById(`${pre}_${i}`);
+                if(inp) {
+                    let q = parseFloat(inp.value) || 0;
+                    if(q > 0) {
+                        has = true; 
+                        let c = Math.round((q * parseFloat(inp.getAttribute('data-price'))) * 100) / 100;
+                        total += c; 
+                        let subInp = document.getElementById(`${pre}_sub_${i}`);
+                        let subText = subInp && subInp.value.trim() !== "" ? ` [${subInp.value.trim()}]` : "";
+                        bill += `<li><span>${inp.getAttribute('data-name')}${subText} (${q} ${inp.getAttribute('data-unit')})</span> <strong>₹${c}</strong></li>`;
+                    }
+                }
             }
         });
 
@@ -560,12 +589,20 @@
         
         let msg = `नमस्ते ग्रामकार्ट स्टेशनरी, आर्डर:%0A`, total = 0;
         
-        document.querySelectorAll('.qty').forEach(inp => {
-            let q = parseFloat(inp.value) || 0;
-            if(q > 0) {
-                let c = q * parseFloat(inp.getAttribute('data-price')); 
-                total += c;
-                msg += `- ${inp.getAttribute('data-name')}: ${q} ${inp.getAttribute('data-unit')} (₹${c})%0A`;
+        ['c1', 'c2', 'c3', 'c4', 'c5'].forEach(pre => {
+            let listLen = eval(pre.replace('c', 'data')).length;
+            for(let i = 0; i < listLen; i++) {
+                let inp = document.getElementById(`${pre}_${i}`);
+                if(inp) {
+                    let q = parseFloat(inp.value) || 0;
+                    if(q > 0) {
+                        let c = q * parseFloat(inp.getAttribute('data-price')); 
+                        total += c;
+                        let subInp = document.getElementById(`${pre}_sub_${i}`);
+                        let subText = subInp && subInp.value.trim() !== "" ? ` (${subInp.value.trim()})` : "";
+                        msg += `- ${inp.getAttribute('data-name')}${subText}: ${q} ${inp.getAttribute('data-unit')} (₹${c})%0A`;
+                    }
+                }
             }
         });
 
